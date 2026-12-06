@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>貓狗大戰：解謎偷錢、麻將贏錢、競技搶錢。｜實境派對對決</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        noir: {
+                            950: '#090b10',
+                            900: '#111622',
+                            800: '#1a2234',
+                            700: '#263149',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        cat: {
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        },
+                        dog: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 基礎字體放大至 18px，確保各年齡層玩家在手機與電腦上都能輕鬆閱讀 */
+        html {
+            font-size: 18px;
+        }
+        body {
+            background-color: #090b10;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        /* 霓虹光暈特效 */
+        .glow-gold {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.25);
+        }
+        .glow-cat {
+            box-shadow: 0 0 25px rgba(244, 63, 94, 0.3);
+        }
+        .glow-dog {
+            box-shadow: 0 0 25px rgba(14, 165, 233, 0.3);
+        }
+        /* 背景細微格紋 */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        /* 街頭幫派貼紙與通緝令質感 */
+        .gang-badge-cat {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(15, 23, 42, 0.92));
+            border: 2px solid rgba(251, 113, 133, 0.65);
+            box-shadow: 0 10px 30px -5px rgba(244, 63, 94, 0.35);
+        }
+        .gang-badge-dog {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(15, 23, 42, 0.92));
+            border: 2px solid rgba(56, 189, 248, 0.65);
+            box-shadow: 0 10px 30px -5px rgba(14, 165, 233, 0.35);
+        }
+        .wanted-card {
+            position: relative;
+            background-image: linear-gradient(180deg, rgba(26, 34, 52, 0.95) 0%, rgba(17, 22, 34, 0.98) 100%);
+        }
+        @keyframes pulseSlow {
+            0%, 100% { transform: scale(1); opacity: 0.95; }
+            50% { transform: scale(1.03); opacity: 1; }
+        }
+        .animate-gang {
+            animation: pulseSlow 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased leading-relaxed selection:bg-gold-500 selection:text-noir-950">
+
+    <!-- 頂部導覽列 (RWD 響應式) -->
+    <header class="sticky top-0 z-50 bg-noir-950/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between min-h-[5rem] py-2">
+                <!-- Logo 標題 -->
+                <a href="#top" class="flex items-center gap-2.5 sm:gap-3.5 group flex-wrap">
+                    <span class="text-2xl sm:text-3xl shrink-0" aria-hidden="true">🐱🆚🐶</span>
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span class="font-black text-xl sm:text-2xl md:text-3xl tracking-wider text-gold-400 group-hover:text-gold-300 transition">貓狗大戰</span>
+                        <span class="inline-block text-base sm:text-xl md:text-2xl font-black text-amber-300 bg-amber-500/15 border border-amber-400/40 px-2.5 py-0.5 rounded-lg tracking-wide">密室逃脫快閃店</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主視覺區 Hero Section -->
+    <section id="top" class="relative bg-grid-pattern pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-slate-800/80 overflow-hidden">
+        <!-- 背景雙陣營光暈裝飾 -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-cat-600/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-dog-600/25 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- 背景半透明浮水印：左側貓爪抓痕 & 右側狗掌印記 -->
+        <svg class="absolute top-8 left-4 sm:left-12 w-36 h-36 sm:w-52 sm:h-52 text-cat-500/15 -rotate-12 pointer-events-none" viewBox="0 0 120 120" fill="none">
+            <path d="M22 15C28 40 32 70 25 102" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <path d="M46 10C53 42 56 74 49 108" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+            <path d="M72 14C78 44 80 74 73 105" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <path d="M95 24C99 48 100 72 95 96" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <svg class="absolute bottom-10 right-4 sm:right-12 w-36 h-36 sm:w-52 sm:h-52 text-dog-500/15 rotate-12 pointer-events-none" viewBox="0 0 120 120" fill="currentColor">
+            <ellipse cx="32" cy="42" rx="10" ry="14" transform="rotate(-18 32 42)"/>
+            <ellipse cx="52" cy="30" rx="10" ry="15" transform="rotate(-5 52 30)"/>
+            <ellipse cx="74" cy="32" rx="10" ry="15" transform="rotate(8 74 32)"/>
+            <ellipse cx="92" cy="46" rx="9" ry="13" transform="rotate(22 92 46)"/>
+            <path d="M36 74C36 60 48 52 62 52C76 52 88 60 88 74C88 86 78 92 62 92C46 92 36 86 36 74Z"/>
+        </svg>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <!-- 雙幫派老大街頭對峙徽章區 -->
+            <div class="max-w-4xl mx-auto mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-11 items-center gap-4">
+                    
+                    <!-- 左側：貓幫派（黑貓老大戴墨鏡與金鍊＋貓爪光效） -->
+                    <div class="md:col-span-5 gang-badge-cat rounded-3xl p-4 sm:p-5 flex items-center gap-4 text-left relative overflow-hidden animate-gang">
+                        <!-- 角落塗鴉貼紙 -->
+                        <span class="absolute top-2 right-2.5 text-[11px] font-black tracking-wider px-2 py-0.5 rounded bg-cat-500 text-white uppercase">CAT GANG</span>
+                        <!-- 客製化 SVG：墨鏡金鍊黑貓老大 -->
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl bg-noir-950/90 border border-cat-400/50 p-1.5 flex items-center justify-center shadow-inner">
+                            <svg viewBox="0 0 120 120" class="w-full h-full">
+                                <!-- 桃紅霓虹光圈 -->
+                                <circle cx="60" cy="62" r="46" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="6 4" opacity="0.6"/>
+                                <!-- 貓耳朵 -->
+                                <polygon points="24,48 18,14 48,32" fill="#1e293b" stroke="#fb7185" stroke-width="3" stroke-linejoin="round"/>
+                                <polygon points="96,48 102,14 72,32" fill="#1e293b" stroke="#fb7185" stroke-width="3" stroke-linejoin="round"/>
+                                <polygon points="27,42 23,22 42,33" fill="#f43f5e" opacity="0.7"/>
+                                <polygon points="93,42 97,22 78,33" fill="#f43f5e" opacity="0.7"/>
+                                <!-- 貓臉輪廓 -->
+                                <ellipse cx="60" cy="62" rx="38" ry="32" fill="#0f172a" stroke="#fb7185" stroke-width="3"/>
+                                <!-- 幫派酷墨鏡 -->
+                                <polygon points="26,52 56,52 53,68 30,68" fill="#020617" stroke="#fbbf24" stroke-width="2.5"/>
+                                <polygon points="64,52 94,52 90,68 67,68" fill="#020617" stroke="#fbbf24" stroke-width="2.5"/>
+                                <line x1="56" y1="55" x2="64" y2="55" stroke="#fbbf24" stroke-width="3"/>
+                                <!-- 墨鏡反光 -->
+                                <line x1="33" y1="55" x2="41" y2="65" stroke="#fb7185" stroke-width="2" opacity="0.8"/>
+                                <line x1="71" y1="55" x2="79" y2="65" stroke="#fb7185" stroke-width="2" opacity="0.8"/>
+                                <!-- 貓鬍鬚 -->
+                                <line x1="14" y1="68" x2="32" y2="71" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="16" y1="77" x2="33" y2="76" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="106" y1="68" x2="88" y2="71" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="104" y1="77" x2="87" y2="76" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                                <!-- 鼻子與邪魅微笑 -->
+                                <polygon points="56,73 64,73 60,78" fill="#fb7185"/>
+                                <path d="M51 82 Q60 88 70 80" fill="none" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- 土豪大金鍊 -->
+                                <path d="M32 91 Q60 110 88 91" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-dasharray="5 3"/>
+                                <circle cx="60" cy="102" r="7" fill="#f59e0b" stroke="#fef08a" stroke-width="2"/>
+                                <text x="60" y="105.5" text-anchor="middle" font-size="10" font-weight="900" fill="#090b10">$</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs font-black text-cat-400 tracking-wider">貓幫地盤・夜行神偷</div>
+                            <div class="text-xl sm:text-2xl font-black text-white mt-0.5">🐱 貓幫派</div>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1">身手矯健・專破機關保險箱</p>
+                        </div>
+                    </div>
+
+                    <!-- 中間：閃電裂痕 VS 對峙標誌 -->
+                    <div class="md:col-span-1 flex items-center justify-center py-1">
+                        <div class="relative flex items-center justify-center w-14 h-14 rounded-full bg-noir-900 border-2 border-gold-400 shadow-lg glow-gold">
+                            <svg class="absolute -inset-2 w-18 h-18 text-gold-400/50 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                                <path d="M36 4L22 30H34L26 60L44 30H32L36 4Z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span class="font-black text-xl text-gold-400 italic tracking-tighter">VS</span>
+                        </div>
+                    </div>
+
+                    <!-- 右側：狗幫派（霸氣鬥牛犬老大戴紳士帽與金鍊＋骨頭印記） -->
+                    <div class="md:col-span-5 gang-badge-dog rounded-3xl p-4 sm:p-5 flex items-center gap-4 text-left relative overflow-hidden animate-gang">
+                        <!-- 角落塗鴉貼紙 -->
+                        <span class="absolute top-2 right-2.5 text-[11px] font-black tracking-wider px-2 py-0.5 rounded bg-dog-500 text-white uppercase">DOG GANG</span>
+                        <!-- 客製化 SVG：紳士帽金鍊鬥牛犬老大 -->
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl bg-noir-950/90 border border-dog-400/50 p-1.5 flex items-center justify-center shadow-inner">
+                            <svg viewBox="0 0 120 120" class="w-full h-full">
+                                <!-- 電光藍霓虹光圈 -->
+                                <circle cx="60" cy="64" r="46" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="6 4" opacity="0.6"/>
+                                <!-- 黑幫紳士禮帽 -->
+                                <ellipse cx="60" cy="33" rx="42" ry="7" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+                                <path d="M36 33 L41 12 L79 12 L84 33 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+                                <rect x="38" y="26" width="44" height="5" fill="#fbbf24"/>
+                                <!-- 垂耳與鬥牛犬方臉 -->
+                                <path d="M24 44 L14 60 L26 64 Z" fill="#334155" stroke="#38bdf8" stroke-width="2"/>
+                                <path d="M96 44 L106 60 L94 64 Z" fill="#334155" stroke="#38bdf8" stroke-width="2"/>
+                                <rect x="25" y="38" width="70" height="54" rx="20" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+                                <!-- 霸氣濃眉與雙眼 -->
+                                <line x1="34" y1="49" x2="52" y2="54" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="86" y1="49" x2="68" y2="54" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/>
+                                <circle cx="44" cy="58" r="4" fill="#38bdf8"/>
+                                <circle cx="76" cy="58" r="4" fill="#38bdf8"/>
+                                <!-- 鬥牛犬厚實嘴套與獠牙 -->
+                                <rect x="35" y="65" width="50" height="22" rx="10" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+                                <ellipse cx="60" cy="68" rx="7" ry="4.5" fill="#38bdf8"/>
+                                <path d="M43 81 Q60 75 77 81" fill="none" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>
+                                <polygon points="44,80 47,73 50,80" fill="#f8fafc"/>
+                                <polygon points="70,80 73,73 76,80" fill="#f8fafc"/>
+                                <!-- 霸氣大金鍊與骨頭吊墜 -->
+                                <path d="M30 92 Q60 111 90 92" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-dasharray="5 3"/>
+                                <rect x="52" y="99" width="16" height="5" rx="2" fill="#fef08a"/>
+                                <circle cx="51" cy="99" r="3" fill="#fef08a"/>
+                                <circle cx="51" cy="104" r="3" fill="#fef08a"/>
+                                <circle cx="69" cy="99" r="3" fill="#fef08a"/>
+                                <circle cx="69" cy="104" r="3" fill="#fef08a"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs font-black text-dog-400 tracking-wider">狗幫地盤・硬派悍將</div>
+                            <div class="text-xl sm:text-2xl font-black text-white mt-0.5">🐶 狗幫派</div>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1">火力全開・牌桌競技正面硬剛</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 主標題（電腦與手機皆維持同一列不換行） -->
+            <h1 class="text-[clamp(1.05rem,4.1vw,3.1rem)] whitespace-nowrap font-black tracking-tight text-white leading-tight mb-6">
+                <span class="text-gold-400">貓狗大戰：</span><span>解謎偷錢、麻將贏錢、競技搶錢。</span>
+            </h1>
+
+            <!-- 副標題 -->
+            <p class="text-lg sm:text-2xl text-slate-200 max-w-3xl mx-auto mb-10 font-medium leading-relaxed">
+                潛入對方老大家破解保險箱、牌桌上用特殊牌卡智取賭金、運動競技正面對決！哪個幫派得錢最多，誰就是最終贏家！
+            </p>
+
+            <!-- 四大關鍵資訊卡 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto mb-10 text-left">
+                <div class="bg-noir-900/90 border border-slate-700/80 rounded-2xl p-4 flex items-center gap-3.5">
+                    <span class="text-3xl">⏱️</span>
+                    <div>
+                        <div class="text-sm text-slate-400 font-bold">活動總長度</div>
+                        <div class="text-xl font-black text-white">100 分鐘</div>
+                    </div>
+                </div>
+                <div class="bg-noir-900/90 border border-slate-700/80 rounded-2xl p-4 flex items-center gap-3.5">
+                    <span class="text-3xl">💰</span>
+                    <div>
+                        <div class="text-sm text-slate-400 font-bold">活動費用</div>
+                        <div class="text-xl font-black text-gold-400">每人 700 元</div>
+                    </div>
+                </div>
+                <div class="bg-noir-900/90 border border-slate-700/80 rounded-2xl p-4 flex items-center gap-3.5">
+                    <span class="text-3xl">👥</span>
+                    <div>
+                        <div class="text-sm text-slate-400 font-bold">參加人數</div>
+                        <div class="text-xl font-black text-white">8～10 人 (4v4/5v5)</div>
+                    </div>
+                </div>
+                <div class="bg-noir-900/90 border border-slate-700/80 rounded-2xl p-4 flex items-center gap-3.5">
+                    <span class="text-3xl">🀄</span>
+                    <div>
+                        <div class="text-sm text-slate-400 font-bold">組隊條件</div>
+                        <div class="text-base font-black text-emerald-400 leading-snug">每隊至少 2 人會打台灣十六張麻將</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快閃店活動地點與報名說明 -->
+            <div class="max-w-4xl mx-auto mb-8 p-4 sm:p-5 rounded-2xl bg-noir-900/95 border border-gold-500/50 text-gold-300 font-bold text-base sm:text-lg shadow-lg">
+                📍 活動地點：快閃店在台北市萬華區開放2027年1月與2月免付訂金預先報名，報名成功會通知地點。
+            </div>
+
+            <!-- 行動呼籲按鈕 -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#booking" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gold-500 hover:bg-gold-400 text-noir-950 font-black text-lg sm:text-xl transition shadow-xl glow-gold">
+                    免付訂金搶先報名可隨時取消 ➔
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 故事背景區 -->
+    <section id="story" class="relative py-16 sm:py-20 bg-noir-900 border-b border-slate-800 overflow-hidden">
+        <!-- 背景麻將與金幣浮水印裝飾 -->
+        <div class="absolute top-6 right-6 text-6xl opacity-10 rotate-12 pointer-events-none select-none">🀄💰</div>
+        <div class="absolute bottom-6 left-6 text-6xl opacity-10 -rotate-12 pointer-events-none select-none">🐾🐾</div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-10">
+                <span class="text-gold-400 font-bold tracking-widest uppercase text-base">STORY BACKGROUND</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">幫派恩怨・故事緣起</h2>
+            </div>
+
+            <!-- 雙陣營左右對峙偷錢行動卡 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <!-- 貓幫行動卡 -->
+                <div class="bg-noir-950 border-2 border-cat-500/60 rounded-3xl p-6 sm:p-7 shadow-xl relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-cat-500/30">
+                        <span class="px-4 py-1.5 rounded-full bg-cat-500/20 text-cat-400 font-black text-base flex items-center gap-2">
+                            🐱 貓幫行動代號：夜襲
+                        </span>
+                        <span class="text-xs font-black px-2.5 py-1 rounded bg-cat-500/15 text-cat-300 border border-cat-500/40">CAT TERRITORY</span>
+                    </div>
+                    <p class="text-lg text-slate-100 leading-relaxed font-medium">
+                        貓狗兩幫自古恩怨已久，<strong class="text-cat-400">貓幫率先潛入狗幫老大家裡偷錢</strong>，在暗處破解重重機關與保險箱密碼，把狗幫的私房錢搜刮一空！
+                    </p>
+                </div>
+
+                <!-- 狗幫行動卡 -->
+                <div class="bg-noir-950 border-2 border-dog-500/60 rounded-3xl p-6 sm:p-7 shadow-xl relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-dog-500/30">
+                        <span class="px-4 py-1.5 rounded-full bg-dog-500/20 text-dog-400 font-black text-base flex items-center gap-2">
+                            🐶 狗幫行動代號：反擊
+                        </span>
+                        <span class="text-xs font-black px-2.5 py-1 rounded bg-dog-500/15 text-dog-300 border border-dog-500/40">DOG TERRITORY</span>
+                    </div>
+                    <p class="text-lg text-slate-100 leading-relaxed font-medium">
+                        <strong class="text-dog-400">狗幫不甘示弱也殺去貓幫老大家偷錢！</strong>兩方都偷到鉅款，但誰也不願意把錢吐出來！於是雙方約好牌桌與競技場一決勝負。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 恩怨升級總結框 -->
+            <div class="bg-noir-950 border-2 border-gold-500/50 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+                <p class="text-lg sm:text-xl text-slate-100 leading-loose font-medium text-center">
+                    雙方約好展開<strong class="text-gold-400 font-black">台灣十六張麻將大戰</strong>，想從麻桌上把錢全贏回來；豈料輸錢的一方不甘心，決定直接用搶的，最後約戰<strong class="text-gold-400 font-black">運動競技決勝負</strong>！
+                </p>
+                <div class="mt-5 p-5 rounded-2xl bg-noir-800/90 border border-gold-500/40 text-gold-300 font-bold text-lg sm:text-xl text-center">
+                    「哪個幫派得錢最多誰就是贏家，由於每個角色都有特殊技能，使得這場貓狗大戰，勝負誰也沒辦法預料！」
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 陣營與五大角色技能區 -->
+    <section id="roles" class="relative py-16 sm:py-20 bg-noir-950 border-b border-slate-800 overflow-hidden">
+        <!-- 街頭通緝令背景裝飾 -->
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <span class="inline-block px-4 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 font-bold tracking-widest uppercase text-sm mb-2">
+                    WANTED • GANG ROSTER
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">兩大陣營與五大角色技能</h2>
+                <p class="text-slate-300 mt-3 text-lg max-w-2xl mx-auto">
+                    上限十人，五對五或四對四（貓幫 VS 狗幫）。每個幫派皆由以下核心角色組成，善用技能才能逆轉戰局！
+                </p>
+            </div>
+
+            <!-- 五大角色卡片網格（撲克牌與街頭通緝令邊框質感） -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- 1. 老大 -->
+                <div class="role-card wanted-card border-2 border-gold-500/50 rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition hover:-translate-y-1 shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-4xl bg-noir-800 p-3 rounded-2xl border border-gold-500/30">👑</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-cat-500/20 text-cat-300 border border-cat-500/40">🐱 貓</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-dog-500/20 text-dog-300 border border-dog-500/40">🐶 狗</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-black bg-gold-500/20 text-gold-400">核心靈魂人物</span>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-black text-white mb-3">老大 <span class="text-sm font-bold text-gold-400/80 ml-1">BOSS</span></h3>
+                        <p class="text-slate-200 text-lg leading-relaxed">
+                            身為一幫之主，必須身先士卒！<strong class="text-gold-400">每個遊戲與關卡都一定要下場</strong>，帶領幫眾衝鋒陷陣。
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 text-sm text-slate-400 font-bold">
+                        ⚠️ 特殊注意：也是對方情婦色誘的目標！
+                    </div>
+                </div>
+
+                <!-- 2. 情婦 (內容較多，在桌機可跨兩欄或強調排版) -->
+                <div class="role-card wanted-card border-2 border-pink-500/50 rounded-3xl p-6 sm:p-7 md:col-span-2 lg:col-span-2 flex flex-col justify-between transition hover:-translate-y-1 shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-4xl bg-noir-800 p-3 rounded-2xl border border-pink-500/30">💋</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-cat-500/20 text-cat-300 border border-cat-500/40">🐱 貓</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-dog-500/20 text-dog-300 border border-dog-500/40">🐶 狗</span>
+                                <span class="px-3.5 py-1 rounded-full text-sm font-black bg-pink-500/20 text-pink-400">三大控場神技</span>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-black text-white mb-4">情婦 <span class="text-sm font-bold text-pink-400/80 ml-1">MADAM</span></h3>
+                        <ul class="space-y-3 text-lg text-slate-100">
+                            <li class="flex items-start gap-3 bg-noir-800/80 p-3.5 rounded-2xl border border-slate-700/60">
+                                <span class="text-gold-400 font-black shrink-0">技能 ①</span>
+                                <span>色誘<strong class="text-emerald-400">自己老闆</strong>後，可發動一次「<strong class="text-white">這局不算重新玩</strong>」。</span>
+                            </li>
+                            <li class="flex items-start gap-3 bg-noir-800/80 p-3.5 rounded-2xl border border-slate-700/60">
+                                <span class="text-gold-400 font-black shrink-0">技能 ②</span>
+                                <span>色誘<strong class="text-rose-400">對方老闆</strong>後，可發動一次「<strong class="text-white">情婦指定對方參賽人選</strong>」。</span>
+                            </li>
+                            <li class="flex items-start gap-3 bg-noir-800/80 p-3.5 rounded-2xl border border-slate-700/60">
+                                <span class="text-gold-400 font-black shrink-0">技能 ③</span>
+                                <span>色誘<strong class="text-rose-400">對方老闆</strong>後，可發動一次「<strong class="text-white">本局對方的贏錢有一半給情婦當小費</strong>」。</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 3. 軍師 -->
+                <div class="role-card wanted-card border-2 border-indigo-500/50 rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition hover:-translate-y-1 shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-4xl bg-noir-800 p-3 rounded-2xl border border-indigo-500/30">🧠</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-cat-500/20 text-cat-300 border border-cat-500/40">🐱 貓</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-dog-500/20 text-dog-300 border border-dog-500/40">🐶 狗</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-black bg-indigo-500/20 text-indigo-300">智囊擔當</span>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-black text-white mb-3">軍師 <span class="text-sm font-bold text-indigo-400/80 ml-1">STRATEGIST</span></h3>
+                        <p class="text-slate-200 text-lg leading-relaxed">
+                            手握「<strong class="text-gold-400">遊戲關卡提示</strong>」，且可發動兩次「<strong class="text-gold-400">獲得額外提示</strong>」，在關鍵時刻破解謎題與牌局。
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 text-sm text-slate-400 font-bold">
+                        💡 推薦給細心、擅長推理的玩家
+                    </div>
+                </div>
+
+                <!-- 4. 金牌打手 -->
+                <div class="role-card wanted-card border-2 border-amber-500/50 rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition hover:-translate-y-1 shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-4xl bg-noir-800 p-3 rounded-2xl border border-amber-500/30">🥊</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-cat-500/20 text-cat-300 border border-cat-500/40">🐱 貓</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-dog-500/20 text-dog-300 border border-dog-500/40">🐶 狗</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-500/20 text-amber-300">賭注加倍</span>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-black text-white mb-3">金牌打手 <span class="text-sm font-bold text-amber-400/80 ml-1">ENFORCER</span></h3>
+                        <p class="text-slate-200 text-lg leading-relaxed">
+                            氣勢壓制全場！在關卡開始前可以指定「<strong class="text-gold-400">本局金額雙倍</strong>」兩次，讓勝場收益直接翻倍！
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 text-sm text-slate-400 font-bold">
+                        🔥 推薦給霸氣、敢衝敢拚的玩家
+                    </div>
+                </div>
+
+                <!-- 5. 小弟 -->
+                <div class="role-card wanted-card border-2 border-emerald-500/50 rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition hover:-translate-y-1 shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-4xl bg-noir-800 p-3 rounded-2xl border border-emerald-500/30">🕶️</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-cat-500/20 text-cat-300 border border-cat-500/40">🐱 貓</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-dog-500/20 text-dog-300 border border-dog-500/40">🐶 狗</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-300">終局變數</span>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-black text-white mb-3">小弟 <span class="text-sm font-bold text-emerald-400/80 ml-1">ROOKIE</span></h3>
+                        <p class="text-slate-200 text-lg leading-relaxed">
+                            別小看小弟！在遊戲結束之後的拍照與懲罰階段，可以選擇<strong class="text-emerald-400">是否叛逃到對方陣營</strong>，上演無間道戲碼！
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 text-sm text-slate-400 font-bold">
+                        🎭 推薦給戲精、喜歡製造驚喜的玩家
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 100分鐘四大活動環節區 -->
+    <section id="timeline" class="py-16 sm:py-20 bg-noir-900 border-b border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-gold-400 font-bold tracking-widest uppercase text-base">100-MINUTE GAME FLOW</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">100 分鐘五大流程與四大單元</h2>
+                <p class="text-slate-300 mt-3 text-lg">
+                    從行前解說到最終懲罰合影，每一分鐘都充滿算計與笑聲！
+                </p>
+            </div>
+
+            <!-- 時間軸總覽條 -->
+            <div class="bg-noir-950 border border-slate-700 rounded-3xl p-5 sm:p-6 mb-12">
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 text-center">
+                    <div class="bg-noir-800 rounded-2xl p-3.5 border border-slate-700">
+                        <div class="text-gold-400 font-black text-base">10 分鐘</div>
+                        <div class="text-white font-bold text-base mt-1">遊戲解說與分組</div>
+                    </div>
+                    <div class="bg-noir-800 rounded-2xl p-3.5 border border-indigo-500/50">
+                        <div class="text-indigo-400 font-black text-base">20 分鐘</div>
+                        <div class="text-white font-bold text-base mt-1">① 偵探推理類</div>
+                    </div>
+                    <div class="bg-noir-800 rounded-2xl p-3.5 border border-emerald-500/50">
+                        <div class="text-emerald-400 font-black text-base">30 分鐘</div>
+                        <div class="text-white font-bold text-base mt-1">② 麻將實戰類</div>
+                    </div>
+                    <div class="bg-noir-800 rounded-2xl p-3.5 border border-amber-500/50">
+                        <div class="text-amber-400 font-black text-base">30 分鐘</div>
+                        <div class="text-white font-bold text-base mt-1">③ 運動競技類</div>
+                    </div>
+                    <div class="bg-noir-800 rounded-2xl p-3.5 border border-rose-500/50">
+                        <div class="text-rose-400 font-black text-base">10 分鐘</div>
+                        <div class="text-white font-bold text-base mt-1">④ 懲罰與頒獎合影</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 四大單元詳細卡片 -->
+            <div class="space-y-8">
+                
+                <!-- 第一單元 -->
+                <article class="bg-noir-950 border-2 border-indigo-500/40 rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <span class="px-4 py-1.5 rounded-full bg-indigo-500/20 text-indigo-300 font-black text-base">
+                            第一單元・偵探推理類
+                        </span>
+                        <span class="text-gold-400 font-black text-xl">⏱️ 20 分鐘</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-black text-white mb-4">
+                        🔍 潛入對方大哥家偷錢！破解保險箱密碼
+                    </h3>
+                    <p class="text-slate-200 text-lg mb-6">
+                        貓幫潛入「狗老大的家」、狗幫潛入「貓老大的家」，兩個獨立房間同時進行！依照線索找出錢最可能藏在哪裡。
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-noir-900 p-5 rounded-2xl border border-slate-800">
+                            <h4 class="text-gold-400 font-black text-lg mb-2">🎯 活動核心目的</h4>
+                            <ul class="space-y-2 text-slate-200 text-base list-disc list-inside">
+                                <li>得知接下來麻將實戰<strong>哪些牌有五張、哪些只有三張</strong>！</li>
+                                <li>找出<strong>私房錢</strong>與<strong>保險箱</strong>位置，破解保險箱密碼。</li>
+                                <li>偷到的錢，就是接下來麻將實戰的<strong class="text-gold-400">自身賭金</strong>！</li>
+                                <li>🗝️ 還有<strong class="text-gold-400">隱藏線索與驚人的秘密</strong>！</li>
+                            </ul>
+                        </div>
+                        <div class="bg-noir-900 p-5 rounded-2xl border border-slate-800">
+                            <h4 class="text-indigo-300 font-black text-lg mb-2">🏠 雙幫派獨立據點配置</h4>
+                            <div class="flex flex-wrap gap-2 mb-2.5">
+                                <span class="px-3 py-1 rounded-lg bg-cat-500/20 border border-cat-500/40 text-cat-300 text-sm font-black">🐱 貓老大的家</span>
+                                <span class="px-3 py-1 rounded-lg bg-dog-500/20 border border-dog-500/40 text-dog-300 text-sm font-black">🐶 狗老大的家</span>
+                            </div>
+                            <p class="text-slate-200 text-base leading-relaxed">
+                                兩間獨立主題房同時開戰！房內佈置桌椅、機關線索與裝有現金籌碼的密碼保險箱，並有專屬工作人員管理秩序與提供提示。
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 第二單元 -->
+                <article class="bg-noir-950 border-2 border-emerald-500/40 rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <span class="px-4 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 font-black text-base">
+                            第二單元・麻將實戰類
+                        </span>
+                        <span class="text-gold-400 font-black text-xl">⏱️ 30 分鐘</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-black text-white mb-4">
+                        🀄 電動麻將桌二打二！特殊作弊卡牌大亂鬥
+                    </h3>
+                    <p class="text-slate-200 text-lg mb-6">
+                        採用<strong class="text-white">台灣十六張麻將規則</strong>，兩隊各派兩位代表上桌（可換人）打一個風（無連莊機制），用偷來的錢當賭金，努力贏光對方的錢！
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                        <div class="bg-noir-900 p-5 rounded-2xl border border-slate-800">
+                            <h4 class="text-emerald-400 font-black text-lg mb-2">🃏 專屬麻將特殊卡牌</h4>
+                            <ul class="space-y-2 text-slate-200 text-base">
+                                <li>👑 <strong class="text-gold-400">莊家特權：</strong>可抽三家各一張牌再交換。</li>
+                                <li>🔄 <strong class="text-white">換兩張牌卡片（開賽用）：</strong>每家每一風 1 張。</li>
+                                <li>👁️ <strong class="text-white">秀對方兩張牌卡片（隨時可用）：</strong>每家每一風 1 張。</li>
+                                <li>⚡ <strong class="text-white">連摸三張卡片（隨時可用）：</strong>每家每一風 1 張。</li>
+                            </ul>
+                        </div>
+                        <div class="bg-noir-900 p-5 rounded-2xl border border-slate-800">
+                            <h4 class="text-gold-400 font-black text-lg mb-2">🤝 二打二軍師觀戰與特殊牌組</h4>
+                            <ul class="space-y-2 text-slate-200 text-base leading-relaxed">
+                                <li>• <strong>特殊牌數：</strong>電動麻將桌實戰，有些牌有五張、有些只有三張，考驗第一單元的情報！</li>
+                                <li>• <strong>隊友支援：</strong>沒上場的隊員可選一位隊友站在背後觀戰，隨時討論牌局與出牌戰術。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 第三單元 -->
+                <article class="bg-noir-950 border-2 border-amber-500/40 rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <span class="px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-300 font-black text-base">
+                            第三單元・運動競技類
+                        </span>
+                        <span class="text-gold-400 font-black text-xl">⏱️ 30 分鐘</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-black text-white mb-4">
+                        🏆 十選五運動小遊戲對決！輸家掏錢賠罪
+                    </h3>
+                    <p class="text-slate-200 text-lg mb-5">
+                        麻將桌上贏不過？那就靠實力搶回來！共有五個競技關卡，雙方派代表下場單挑或團隊對抗，輸的一方必須把錢交給贏家。
+                    </p>
+                    <div class="bg-noir-900 p-5 rounded-2xl border border-slate-800">
+                        <h4 class="text-amber-400 font-black text-lg mb-3">🎯 現場十種對抗小遊戲（玩家自選五種挑戰）</h4>
+                        <div class="flex flex-wrap gap-3 text-base font-bold">
+                            <span class="px-4 py-2 rounded-xl bg-noir-800 text-white border border-slate-700">👟 用鞋子打乒乓球</span>
+                            <span class="px-4 py-2 rounded-xl bg-noir-800 text-white border border-slate-700">♠️ 撲克牌對決</span>
+                            <span class="px-4 py-2 rounded-xl bg-noir-800 text-white border border-slate-700">🎯 射飛鏢比準</span>
+                            <span class="px-4 py-2 rounded-xl bg-noir-800 text-white border border-slate-700">🏀 踢鞋投籃</span>
+                            <span class="px-4 py-2 rounded-xl bg-noir-800 text-white border border-slate-700">🍺 滑酒杯比準</span>
+                            <span class="px-4 py-2 rounded-xl bg-noir-800 text-white border border-slate-700">⭕ 夜市套圈圈</span>
+                            <span class="px-4 py-2 rounded-xl bg-noir-800 text-gold-300 border border-gold-500/40">✨ 共計十種同樂競技關卡任選五項！</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 第四單元 -->
+                <article class="bg-noir-950 border-2 border-rose-500/40 rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <span class="px-4 py-1.5 rounded-full bg-rose-500/20 text-rose-300 font-black text-base">
+                            第四單元・懲罰與頒獎合影
+                        </span>
+                        <span class="text-gold-400 font-black text-xl">⏱️ 10 分鐘</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-black text-white mb-4">
+                        📸 小弟叛逃時刻！贏家風光領獎、輸家搞怪懲罰
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-base">
+                        <div class="bg-noir-900 p-5 rounded-2xl border border-slate-800">
+                            <div class="text-2xl mb-2">💰</div>
+                            <h4 class="font-black text-gold-400 text-lg mb-1">籌碼結算勝出</h4>
+                            <p class="text-slate-200">結算兩幫最終總金額，籌碼最多的幫派正式獲勝！</p>
+                        </div>
+                        <div class="bg-noir-900 p-5 rounded-2xl border border-slate-800">
+                            <div class="text-2xl mb-2">🕶️</div>
+                            <h4 class="font-black text-emerald-400 text-lg mb-1">小弟叛逃選擇</h4>
+                            <p class="text-slate-200">每隊「小弟」可在此時決定是否叛逃至對方陣營，投靠贏家！</p>
+                        </div>
+                        <div class="bg-noir-900 p-5 rounded-2xl border border-slate-800">
+                            <div class="text-2xl mb-2">📷</div>
+                            <h4 class="font-black text-rose-400 text-lg mb-1">專屬道具大合照</h4>
+                            <p class="text-slate-200">贏家與輸家各自拿著對應道具，擺出指定動作由工作人員拍下爆笑紀念照。</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 組隊費用試算與預約報名區 -->
+    <section id="booking" class="py-16 sm:py-24 bg-noir-950">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-gold-400 font-bold tracking-widest uppercase text-base">TEAM BUILDER & BOOKING</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">搶先報名台北市快閃店2027年1月與2月活動</h2>
+                <p class="text-slate-300 mt-3 text-lg">
+                    選擇你們的對戰人數（4對4 或 5對5），確認組隊條件後即可送出預約詢問！
+                </p>
+            </div>
+
+            <div class="bg-noir-900 border-2 border-gold-500/50 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <!-- 人數模式切換器 -->
+                <div class="mb-8">
+                    <label class="block text-lg font-black text-white mb-4">1. 請選擇對戰人數規模（每人 700 元）：</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button type="button" id="btn-8p" onclick="selectPlayers(8)" class="p-5 rounded-2xl border-2 border-gold-400 bg-noir-800 text-left transition flex items-center justify-between">
+                            <div>
+                                <div class="text-xl font-black text-white">8 人團戰（4 對 4）</div>
+                                <div class="text-sm text-slate-300 mt-1">貓幫 4 人 VS 狗幫 4 人</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-black text-gold-400">5,600 元</div>
+                                <div class="text-xs text-slate-400">總金額</div>
+                            </div>
+                        </button>
+
+                        <button type="button" id="btn-10p" onclick="selectPlayers(10)" class="p-5 rounded-2xl border-2 border-slate-700 bg-noir-950/60 hover:border-slate-500 text-left transition flex items-center justify-between">
+                            <div>
+                                <div class="text-xl font-black text-white">10 人滿編（5 對 5）</div>
+                                <div class="text-sm text-slate-300 mt-1">貓幫 5 人 VS 狗幫 5 人（全員角色齊全）</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-black text-gold-400">7,000 元</div>
+                                <div class="text-xs text-slate-400">總金額</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 行前組隊確認清單 -->
+                <div class="mb-8 bg-noir-950 p-5 sm:p-6 rounded-2xl border border-slate-800">
+                    <h3 class="text-lg font-black text-gold-400 mb-3">2. 揪團行前確認清單：</h3>
+                    <div class="space-y-3 text-base text-slate-200">
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-mahjong" checked class="mt-1.5 w-5 h-5 accent-gold-500 rounded">
+                            <span>已確認<strong>貓幫與狗幫每隊至少有 2 人</strong>知道台灣十六張麻將規則。</span>
+                        </label>
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-roles" checked class="mt-1.5 w-5 h-5 accent-gold-500 rounded">
+                            <span>報名快閃店僅是先留意向，免付訂金，報名成功才會公布場地且詢問是否付訂金確認。</span>
+                        </label>
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-time" checked class="mt-1.5 w-5 h-5 accent-gold-500 rounded">
+                            <span>已預留完整 <strong>100 分鐘</strong> 活動時間（含解說、解謎、麻將、運動競技與頒獎合照）。</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 預約聯絡表單 -->
+                <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+                    <h3 class="text-lg font-black text-white">3. 填寫聯絡資訊預約場次：</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="leader-name" class="block text-base font-bold text-slate-300 mb-2">主揪稱呼（老大代表）*</label>
+                            <input type="text" id="leader-name" required placeholder="例如：陳老大" class="w-full px-4 py-3.5 rounded-xl bg-noir-950 border border-slate-700 text-white text-lg focus:outline-none focus:border-gold-400">
+                        </div>
+                        <div>
+                            <label for="leader-phone" class="block text-base font-bold text-slate-300 mb-2">聯絡電話 / LINE ID *</label>
+                            <input type="text" id="leader-phone" required placeholder="例如：0912-345-678" class="w-full px-4 py-3.5 rounded-xl bg-noir-950 border border-slate-700 text-white text-lg focus:outline-none focus:border-gold-400">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="play-date" class="block text-base font-bold text-slate-300 mb-2">希望遊玩日期 *（2027年1月或2月時段）</label>
+                            <input type="date" id="play-date" min="2027-01-01" max="2027-02-28" required class="w-full px-4 py-3.5 rounded-xl bg-noir-950 border border-slate-700 text-white text-lg focus:outline-none focus:border-gold-400">
+                        </div>
+                        <div>
+                            <label for="play-slot" class="block text-base font-bold text-slate-300 mb-2">希望時段 *（自選兩小時）</label>
+                            <select id="play-slot" class="w-full px-4 py-3.5 rounded-xl bg-noir-950 border border-slate-700 text-white text-lg focus:outline-none focus:border-gold-400">
+                                <option value="下午場 14:00 - 16:00">下午場 14:00 - 16:00</option>
+                                <option value="傍晚場 16:30 - 18:30">傍晚場 16:30 - 18:30</option>
+                                <option value="晚間場 19:30 - 21:30">晚間場 19:30 - 21:30</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-2xl bg-gold-500 hover:bg-gold-400 text-noir-950 font-black text-xl transition shadow-xl glow-gold mt-2">
+                        送出報名意向單先卡位（免付訂金可隨時取消）
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 Footer -->
+    <footer class="bg-noir-950 border-t border-slate-800 py-10 text-center text-slate-400 text-base">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="flex items-center justify-center gap-3 text-2xl mb-2">
+                <span class="px-3 py-1 rounded-full bg-cat-500/15 border border-cat-500/30 text-cat-400 text-sm font-black">🐱 貓幫派</span>
+                <span>🆚</span>
+                <span class="px-3 py-1 rounded-full bg-dog-500/15 border border-dog-500/30 text-dog-400 text-sm font-black">🐶 狗幫派</span>
+            </div>
+            <p class="font-bold text-slate-200 mb-1">貓狗大戰：解謎偷錢、麻將贏錢、競技搶錢。</p>
+            <p class="text-sm">密室逃脫快閃店｜總長度 100 分鐘｜每人 700 元｜8～10 人雙陣營實境對抗活動</p>
+        </div>
+    </footer>
+
+    <!-- 自訂預約成功訊息彈窗 (取代 alert) -->
+    <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-noir-900 border-2 border-gold-400 rounded-3xl max-w-md w-full p-7 text-center shadow-2xl">
+            <div class="text-5xl mb-4">🎉</div>
+            <h3 class="text-2xl font-black text-white mb-3">幫派預約申請已送出！</h3>
+            <p id="modal-detail" class="text-slate-200 text-lg leading-relaxed mb-6"></p>
+            <button type="button" onclick="closeModal()" class="w-full py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-noir-950 font-black text-lg transition">
+                太棒了，準備開戰！
+            </button>
+        </div>
+    </div>
+
+    <!-- 互動邏輯腳本 -->
+    <script>
+        // 1. 揪團人數與費用試算
+        let selectedPlayerCount = 8;
+
+        function selectPlayers(count) {
+            selectedPlayerCount = count;
+            const btn8 = document.getElementById('btn-8p');
+            const btn10 = document.getElementById('btn-10p');
+
+            if (count === 8) {
+                btn8.className = 'p-5 rounded-2xl border-2 border-gold-400 bg-noir-800 text-left transition flex items-center justify-between';
+                btn10.className = 'p-5 rounded-2xl border-2 border-slate-700 bg-noir-950/60 hover:border-slate-500 text-left transition flex items-center justify-between';
+            } else {
+                btn10.className = 'p-5 rounded-2xl border-2 border-gold-400 bg-noir-800 text-left transition flex items-center justify-between';
+                btn8.className = 'p-5 rounded-2xl border-2 border-slate-700 bg-noir-950/60 hover:border-slate-500 text-left transition flex items-center justify-between';
+            }
+        }
+
+        // 設定預設日期為 2027年1月1日（符合2027年1月與2月快閃店開放時段）
+        window.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('play-date');
+            if (dateInput) {
+                dateInput.value = '2027-01-01';
+            }
+        });
+
+        // 3. 預約表單送出與彈窗顯示
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('leader-name').value.trim();
+            const phone = document.getElementById('leader-phone').value.trim();
+            const date = document.getElementById('play-date').value;
+            const slot = document.getElementById('play-slot').value;
+            const totalFee = (selectedPlayerCount * 700).toLocaleString();
+
+            const modalDetail = document.getElementById('modal-detail');
+            modalDetail.innerHTML = `
+                感謝 <strong class="text-gold-400">${name}</strong> 的預約！<br>
+                人數規模：<strong class="text-white">${selectedPlayerCount} 人（總計 ${totalFee} 元）</strong><br>
+                預約時段：<strong class="text-white">${date} ${slot}</strong><br>
+                專人將於近期透過 <strong class="text-emerald-400">${phone}</strong> 與您聯繫確認場次！
+            `;
+
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
