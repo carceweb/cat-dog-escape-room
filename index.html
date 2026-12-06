@@ -824,14 +824,36 @@
             }
         });
 
-        // 3. 預約表單送出與彈窗顯示
-        function handleBookingSubmit(event) {
+        // 3. 預約表單送出：寫入 Google 表單「貓狗大戰密室逃脫快閃店報名表單」，再顯示成功彈窗
+        async function handleBookingSubmit(event) {
             event.preventDefault();
             const name = document.getElementById('leader-name').value.trim();
             const phone = document.getElementById('leader-phone').value.trim();
             const date = document.getElementById('play-date').value;
             const slot = document.getElementById('play-slot').value;
             const totalFee = (selectedPlayerCount * 700).toLocaleString();
+            const playerCountText = selectedPlayerCount === 10
+                ? '10 人滿編（5 對 5）— 總計 7,000 元'
+                : '8 人團戰（4 對 4）— 總計 5,600 元';
+
+            // Google 表單 formResponse 欄位編號（由預填連結驗證過）
+            const formData = new URLSearchParams();
+            formData.append('entry.1670407182', name);
+            formData.append('entry.1019643801', phone);
+            formData.append('entry.1582079559', playerCountText);
+            formData.append('entry.965474647', date);
+            formData.append('entry.2100810647', slot);
+
+            try {
+                await fetch('https://docs.google.com/forms/d/e/1FAIpQLSc9mUIto1LC2eybDntTw6Do2cQN-4041S6kTjWo7ZKp41zw7g/formResponse', {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: formData
+                });
+            } catch (error) {
+                alert('送出失敗，請檢查網路連線後再試一次。');
+                return;
+            }
 
             const modalDetail = document.getElementById('modal-detail');
             modalDetail.innerHTML = `
